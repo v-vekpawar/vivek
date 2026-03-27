@@ -1,0 +1,287 @@
+/* Color Palette configuration */
+:root {
+    --bg-dark: #0a0e14;
+    --bg-card: #0d1218;
+    --accent: #00e5ff;
+    --accent-dim: rgba(0, 229, 255, 0.2);
+    --text-primary: #ffffff;
+    --text-muted: #556677;
+    --border: #1a3a3a;
+
+    --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme="light"] {
+    --bg-dark: #f0f4f4;
+    --bg-card: #ffffff;
+    --text-primary: #0a0e14;
+    --accent: #00e5ff;
+    --accent-dim: rgba(0, 229, 255, 0.2);
+    --text-muted: #556677;
+    --border: #ccdddd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Intro Screen */
+#intro-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.intro-terminal {
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    color: var(--accent);
+}
+
+.prompt { color: var(--text-muted); margin-right: 10px; }
+.cursor { animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+#app {
+    transition: opacity 1.5s ease;
+    opacity: 1;
+}
+#app.hidden {
+    opacity: 0;
+}
+
+/* Theme Toggle Removed */
+
+/* Base sections */
+section {
+    min-height: 100vh;
+    padding: 60px 10%;
+    position: relative;
+}
+
+/* Hero Section */
+.section-hero {
+    height: 100vh;
+    padding-top: 0;
+    padding-bottom: 0;
+    display: flex;
+    align-items: center;
+}
+
+#particles-canvas {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-content {
+    width: 55%;
+    z-index: 10;
+}
+
+.hero-label {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero-name {
+    font-family: var(--font-heading);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.hero-subtitle {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 1.2rem;
+    margin-bottom: 24px;
+}
+
+.hero-bio {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-bottom: 40px;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 16px;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: #0a0e14;
+    border: none;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 12px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px var(--accent-dim);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 12px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.btn-outline:hover {
+    border-color: var(--accent);
+    background-color: var(--accent-dim);
+}
+
+/* Hero Drop-in Reveal Animation */
+.hero-content > * {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+#app:not(.hidden) .hero-content > * {
+    animation: fadeUpReveal 1.0s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+.hero-content > *:nth-child(5) { animation-delay: 0.6s; } /* slightly later for CTA buttons */
+
+@keyframes fadeUpReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating Social Sidebar */
+.floating-social-sidebar {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 100;
+}
+
+.floating-icon-btn {
+    width: 40px;
+    height: 40px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+[data-theme="light"] .floating-icon-btn {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.floating-icon-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background-color: var(--accent-dim);
+    transform: scale(1.1) translateX(-4px);
+}
+
+/* Floating Theme Toggle */
+.floating-theme-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 44px;
+    height: 44px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+[data-theme="light"] .floating-theme-toggle {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.floating-theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background-color: var(--accent-dim);
+    transform: scale(1.1);
+}
+
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+
+[data-theme="light"] .icon-sun { display: block; }
+[data-theme="light"] .icon-moon { display: none; }

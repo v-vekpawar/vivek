@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivek Pawar</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/skills.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/education.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+    <!-- Intro Animation -->
+    <div id="intro-screen">
+        <div class="intro-terminal">
+            <span class="prompt">vivek@portfolio:~$</span>
+            <span class="typewriter-text" id="intro-typing"></span><span class="cursor">_</span>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapped for Fade In -->
+    <div id="app" class="hidden">
+        <!-- Floating Social Sidebar -->
+        <div class="floating-social-sidebar">
+            <a href="mailto:contact.vivekpawar@gmail.com" class="floating-icon-btn" title="Email" target="_blank">
+                <span style="font-family: var(--font-heading); font-weight: 700; font-size: 14px;">G</span>
+            </a>
+            <a href="https://www.linkedin.com/in/vivekpawar-ved" class="floating-icon-btn" title="LinkedIn" target="_blank">
+                <span style="font-family: var(--font-heading); font-weight: 700; font-size: 14px; text-transform: lowercase;">in</span>
+            </a>
+            <a href="https://github.com/v-vekpawar" class="floating-icon-btn" title="GitHub" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </a>
+            <a href="#" class="floating-icon-btn" title="LeetCode" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </a>
+            <a href="https://drive.google.com/file/d/1OMqFlYZFUcz9dL4GE0fdOuSZCuUfE2mP/view?usp=sharing" class="floating-icon-btn" title="Resume" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </a>
+        </div>
+
+        <!-- Floating Theme Toggle -->
+        <button class="floating-theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+
+        <!-- Section 1: Hero -->
+        <section id="hero" class="section-hero">
+            <canvas id="particles-canvas"></canvas>
+            <div class="hero-content">
+                <p class="hero-label">HI, I'M</p>
+                <h1 class="hero-name">Vivek Pawar</h1>
+                <p class="hero-subtitle">AI & ML Developer</p>
+                <p class="hero-bio">
+                    B.Tech AI & ML student building intelligent, automation-driven systems. Currently focused on Agentic AI.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">Projects &darr;</button>
+                    <button class="btn-outline">Resume</button>
+                </div>
+            </div>
+
+            <!-- Side Nav Removed -->
+        </section>
+
+        <!-- Section 2: Skills -->
+        <section id="skills" class="section-skills">
+            <h2 class="section-label">SKILLS</h2>
+            <h3 class="section-title text-center" style="margin-top: 60px;">Tech Stack</h3>
+            
+            <div class="terminal-wrapper">
+                <div class="terminal-commands">
+                    <button class="cmd-btn" data-cmd="languages()">languages()</button>
+                    <button class="cmd-btn" data-cmd="ai_tools()">ai_tools()</button>
+                    <button class="cmd-btn" data-cmd="backend()">backend()</button>
+                    <button class="cmd-btn" data-cmd="tools()">tools()</button>
+                    <button class="cmd-btn" data-cmd="all_skills()">all_skills()</button>
+                    <button class="cmd-btn" data-cmd="clear()">clear()</button>
+                </div>
+                
+                <div class="terminal-window">
+                    <div class="terminal-titlebar">
+                        <div class="mac-btns">
+                            <span class="mac-btn close"></span>
+                            <span class="mac-btn minimize"></span>
+                            <span class="mac-btn maximize"></span>
+                        </div>
+                        <div class="terminal-title">vivek@portfolio — skills</div>
+                    </div>
+                    <div class="terminal-body" id="terminal-lines">
+                        <!-- Content managed by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Projects -->
+        <section id="projects" class="section-projects">
+            <div class="projects-header">
+                <h2 class="section-label">PROJECTS</h2>
+            </div>
+            
+            <div class="ide-layout" style="position: relative; margin-top: 60px;">
+                <!-- IDE HEADER -->
+                <div class="ide-header">
+                    <div class="mac-dot red"></div>
+                    <div class="mac-dot yellow"></div>
+                    <div class="mac-dot green"></div>
+                    <div class="term-title">vivek@portfolio — projects</div>
+                </div>
+
+                <!-- LEFT: Explorer Pane -->
+                <div class="explorer-pane">
+                    <div class="tree-root">📁 ~/projects</div>
+                    <div class="project-list" id="project-list">
+                        <!-- List injected via JS -->
+                    </div>
+                </div>
+
+                <!-- RIGHT: Terminal Execution Pane -->
+                <div class="terminal-pane">
+                    <div class="cli-prompt">
+                        <span class="cli-dir">~/projects</span> <span style="color:var(--text-primary)">$</span> 
+                        <span class="cli-text" id="cli-text"></span><span class="cursor"></span>
+                    </div>
+                    
+                    <div class="cli-output" id="cli-output">
+                        <!-- Terminal execution output injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 4: Education & Certs -->
+        <section id="background" class="section-education">
+            <h2 class="section-label">BACKGROUND</h2>
+            <h3 class="section-title text-center" style="margin-top: 60px;">Education & Certifications</h3>
+            
+            <div class="cards-container">
+                <!-- Card 1 -->
+                <div class="bg-card">
+                    <div class="card-label">EDUCATION</div>
+                    <h4 class="card-title">Academic Journey</h4>
+                    <div class="card-row">
+                        <div class="ed-title">B.Tech — Artificial Intelligence & Machine Learning</div>
+                        <div class="ed-subtitle">Guru Gobind Singh Indraprastha University</div>
+                        <div class="ed-date">Aug 2023 — July 2027</div>
+                        <div class="badge-group">
+                            <span class="badge">SGPA 8.441</span>
+                            <span class="badge">4th Sem</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-card">
+                    <div class="card-label">CERTIFICATIONS</div>
+                    <h4 class="card-title">Industry Training</h4>
+                    
+                    <div class="cert-row">
+                        <div class="cert-icon t-icon">T</div>
+                        <div class="cert-info">
+                            <div class="cert-name">TATA GenAI Powered Data Analytics</div>
+                            <div class="cert-issuer">Job Simulation</div>
+                            <div class="cert-date">Oct 2025</div>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-row">
+                        <div class="cert-icon ibm-icon">IBM</div>
+                        <div class="cert-info">
+                            <div class="cert-name">Data Analysis Using Python</div>
+                            <div class="cert-issuer">IBM Skills Network</div>
+                            <div class="cert-date">Aug 2025</div>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-row">
+                        <div class="cert-icon d-icon">D</div>
+                        <div class="cert-info">
+                            <div class="cert-name">Technology & Data Analytics</div>
+                            <div class="cert-issuer">Deloitte Australia — Forage</div>
+                            <div class="cert-date">Jun 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 5: Contact -->
+        <section id="contact" class="section-contact">
+            <div class="contact-grid">
+                <div class="contact-left">
+                    <div class="contact-label">LET'S CONNECT</div>
+                    <h2 class="contact-name">Vivek Pawar</h2>
+                    <a href="mailto:contact.vivekpawar@gmail.com" class="contact-email">contact.vivekpawar@gmail.com</a>
+                </div>
+                <div class="contact-right">
+                    <div class="contact-row">
+                        <span class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></span>
+                        <a href="https://github.com/v-vekpawar" class="contact-link">v-vekpawar</a>
+                    </div>
+                    <div class="contact-row">
+                        <span class="contact-icon" style="text-transform: lowercase;">in</span>
+                        <a href="https://www.linkedin.com/in/vivekpawar-ved" class="contact-link">Vivek Pawar</a>
+                    </div>
+                    <div class="contact-row">
+                        <span class="contact-icon" style="font-size: 1.2rem;">✉</span>
+                        <a href="mailto:contact.vivekpawar@gmail.com" class="contact-link">contact.vivekpawar@gmail.com</a>
+                    </div>
+                    <button class="btn-primary mt-4">Say Hello &rarr;</button>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 Vivek Pawar. Built with purpose.
+            </div>
+        </section>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/terminal.js"></script>
+    <script src="js/carousel.js"></script>
+</body>
+</html>

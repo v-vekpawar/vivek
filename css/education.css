@@ -1,0 +1,150 @@
+/* Section 4: Education & Certifications */
+.section-education {
+    background-color: var(--bg-dark);
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+    margin-top: 40px;
+}
+
+[data-theme="light"] .section-education {
+    background-color: var(--bg-dark);
+}
+
+.bg-card {
+    background-color: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    flex: 1; /* equal width */
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.bg-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(0, 229, 255, 0.05);
+}
+
+.card-label {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+/* Education Layout */
+.card-row {
+    position: relative;
+    padding-left: 20px;
+}
+.card-row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent);
+    border-radius: 50%;
+}
+
+.ed-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+.ed-subtitle {
+    color: var(--accent);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+.ed-date {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+.badge-group {
+    display: flex;
+    gap: 8px;
+}
+.badge {
+    background-color: #0a2a20;
+    color: var(--accent);
+    border: 1px solid #1a4a3a;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+[data-theme="light"] .badge {
+    background-color: #e0f2f1;
+    color: #00897b;
+    border-color: #b2dfdb;
+}
+
+/* Certifications Layout */
+.cert-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.cert-row:last-child {
+    margin-bottom: 0;
+}
+
+.cert-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+.t-icon { background-color: #1a2a1a; color: #fff; }
+.ibm-icon { background-color: #1a1a2a; color: #a78bfa; font-size: 10px; }
+.d-icon { background-color: #1a2a2a; color: #fff; }
+
+[data-theme="light"] .cert-icon {
+    color: #fff; /* Keep icons legible in light mode */
+}
+
+.cert-name {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+.cert-issuer {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+.cert-date {
+    color: var(--accent);
+    font-size: 11px;
+    font-family: var(--font-mono);
+}
+
+@media (max-width: 768px) {
+    .cards-container {
+        flex-direction: column;
+    }
+}
