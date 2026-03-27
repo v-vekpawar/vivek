@@ -146,4 +146,24 @@ document.addEventListener('DOMContentLoaded', () => {
          observer.observe(sec);
     });
 
+    // --- Anti-Copy / DevTools Protection ---
+    // Prevent Right Click
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    
+    // Prevent common DevTools/Copy Shortcuts
+    document.addEventListener('keydown', (e) => {
+        // F12
+        if (e.key === 'F12') {
+            e.preventDefault();
+        }
+        // Ctrl+Shift+I / J / C
+        if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) {
+            e.preventDefault();
+        }
+        // Ctrl+U (View Source) or Ctrl+S (Save)
+        if (e.ctrlKey && ['U', 'u', 'S', 's'].includes(e.key)) {
+            e.preventDefault();
+        }
+    });
+
 });

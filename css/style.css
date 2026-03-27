@@ -14,13 +14,13 @@
 }
 
 [data-theme="light"] {
-    --bg-dark: #f0f4f4;
+    --bg-dark: #f4f6f8;
     --bg-card: #ffffff;
-    --text-primary: #0a0e14;
-    --accent: #00e5ff;
-    --accent-dim: rgba(0, 229, 255, 0.2);
-    --text-muted: #556677;
-    --border: #ccdddd;
+    --text-primary: #1e293b;
+    --accent: #0284c7;
+    --accent-dim: rgba(2, 132, 199, 0.15);
+    --text-muted: #64748b;
+    --border: #e2e8f0;
 }
 
 * {
@@ -39,6 +39,8 @@ body {
     font-family: var(--font-body);
     overflow-x: hidden;
     transition: background-color 0.4s ease, color 0.4s ease;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 a {
@@ -241,6 +243,7 @@ section {
     color: var(--text-muted);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    position: relative;
 }
 
 [data-theme="light"] .floating-icon-btn {
@@ -252,6 +255,32 @@ section {
     border-color: var(--accent);
     background-color: var(--accent-dim);
     transform: scale(1.1) translateX(-4px);
+}
+
+/* Custom Tooltip for Social Sidebar */
+.floating-icon-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 55px; /* Appears to the left of the button since sidebar is on the right */
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition: all 0.2s;
+    pointer-events: none;
+    z-index: 10;
+}
+.floating-icon-btn:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
 }
 
 /* Floating Theme Toggle */
@@ -369,4 +398,10 @@ section {
     .nav-ide-btn { width: 100%; height: 100%; border-left: none; border-bottom: 2px solid transparent; }
     .nav-ide-btn.active { border-left-color: transparent; border-bottom-color: var(--accent); }
     .nav-ide-btn::after { display: none; }
+    
+    .floating-theme-toggle {
+        top: 20px;
+        bottom: auto;
+        right: 20px;
+    }
 }
