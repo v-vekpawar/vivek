@@ -1,150 +1,186 @@
-/* Section 4: Education & Certifications */
-.section-education {
-    background-color: var(--bg-dark);
-}
-
-.cards-container {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    max-width: 1000px;
-    margin: 0 auto;
+/* Hyper-Minimalist Developer UI for Background & Credentials */
+.section-background {
     width: 100%;
-    margin-top: 40px;
+    margin: 0 auto;
+    padding: 100px 20px 80px 20px;
 }
 
-[data-theme="light"] .section-education {
-    background-color: var(--bg-dark);
+.credentials-container {
+    max-width: 900px;
+    margin: 0 auto;
 }
 
-.bg-card {
-    background-color: var(--bg-card);
-    border: 0.5px solid var(--border);
-    border-radius: 14px;
-    padding: 24px;
-    flex: 1; /* equal width */
-    transition: box-shadow 0.3s ease, transform 0.3s ease;
-}
-.bg-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 40px rgba(0, 229, 255, 0.05);
-}
-
-.card-label {
-    color: var(--accent);
+/* Tab simulates an open system file */
+.section-tab {
     font-family: var(--font-mono);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    font-size: 11px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 4px 4px 0 0;
+    background: var(--bg-card);
+    margin-bottom: -1px; /* Overlap border */
+    position: relative;
+    z-index: 2;
+}
+
+/* 1. DEV DASHBOARD HERO (Education) */
+.dev-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 0 4px 4px 4px; /* Sharp developer radii */
+    padding: 40px;
+    position: relative;
+    transition: all 0.2s;
     margin-bottom: 24px;
 }
 
-.card-title {
-    font-family: var(--font-heading);
-    font-size: 24px;
+/* The signature left-border activation */
+.dev-panel::before {
+    content: '';
+    position: absolute;
+    left: -1px; top: -1px; bottom: -1px; width: 2px;
+    background-color: transparent;
+    transition: background-color 0.2s;
+}
+
+.dev-panel:hover { 
+    background-color: var(--bg-dark); 
+}
+.dev-panel:hover::before { 
+    background-color: var(--accent); 
+}
+
+.dev-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.e-degree {
+    font-size: 28px;
     font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.5px;
+    font-family: var(--font-heading);
+}
+
+.e-university {
+    font-size: 16px;
+    color: var(--text-muted);
     margin-bottom: 30px;
 }
 
-/* Education Layout */
-.card-row {
-    position: relative;
-    padding-left: 20px;
+/* Tags */
+.tag-group { 
+    display: flex; 
+    gap: 12px; 
+    flex-wrap: wrap;
 }
-.card-row::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 8px;
-    width: 8px;
-    height: 8px;
-    background-color: var(--accent);
-    border-radius: 50%;
-}
-
-.ed-title {
-    font-weight: 700;
-    font-size: 16px;
-    margin-bottom: 6px;
-}
-.ed-subtitle {
-    color: var(--accent);
-    font-size: 14px;
-    margin-bottom: 6px;
-}
-.ed-date {
+.dev-tag {
+    background: var(--bg-dark); /* Uses theme background */
+    border: 1px solid var(--border);
     color: var(--text-muted);
-    font-size: 13px;
-    margin-bottom: 16px;
-}
-.badge-group {
-    display: flex;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    display: flex; 
+    align-items: center; 
     gap: 8px;
 }
-.badge {
-    background-color: #0a2a20;
-    color: var(--accent);
-    border: 1px solid #1a4a3a;
-    font-size: 11px;
+.dev-tag.active { 
+    color: #4ade80; 
+    border-color: rgba(74,222,128,0.3); 
+    background: rgba(74,222,128,0.05); /* Subtle green tint */
+}
+.tag-lbl { color: var(--text-primary); opacity: 0.6; }
+
+.status-dot { 
+    width: 6px; 
+    height: 6px; 
+    background-color: #4ade80; 
+    border-radius: 50%; 
+}
+
+/* 2. CERTIFICATIONS ROWS */
+.cert-heading {
     font-family: var(--font-mono);
-    padding: 4px 10px;
-    border-radius: 12px;
-}
-[data-theme="light"] .badge {
-    background-color: #e0f2f1;
-    color: #00897b;
-    border-color: #b2dfdb;
-}
-
-/* Certifications Layout */
-.cert-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 24px;
-}
-.cert-row:last-child {
-    margin-bottom: 0;
-}
-
-.cert-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 50px 0 16px 0;
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 12px;
-    flex-shrink: 0;
+    gap: 16px;
 }
-.t-icon { background-color: #1a2a1a; color: #fff; }
-.ibm-icon { background-color: #1a1a2a; color: #a78bfa; font-size: 10px; }
-.d-icon { background-color: #1a2a2a; color: #fff; }
-
-[data-theme="light"] .cert-icon {
-    color: #fff; /* Keep icons legible in light mode */
+.cert-heading::after {
+    content: ''; flex-grow: 1; height: 1px; background: var(--border);
 }
 
-.cert-name {
-    font-weight: 700;
-    font-size: 14px;
-    margin-bottom: 4px;
+.cert-row {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    position: relative;
+    transition: all 0.2s;
 }
-.cert-issuer {
-    color: var(--text-muted);
-    font-size: 13px;
-    margin-bottom: 4px;
+.cert-row::before {
+    content: ''; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 2px;
+    background-color: transparent; transition: background-color 0.2s;
 }
-.cert-date {
-    color: var(--accent);
-    font-size: 11px;
+.cert-row:hover { 
+    background-color: var(--bg-card); 
+    border-color: var(--border); 
+}
+.cert-row:hover::before { 
+    background-color: var(--accent); 
+}
+
+.c-info { display: flex; align-items: center; gap: 24px; }
+
+.c-icon {
     font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 4px;
 }
 
-@media (max-width: 768px) {
-    .cards-container {
-        flex-direction: column;
-    }
+.c-title { 
+    font-family: var(--font-heading);
+    font-size: 16px; 
+    font-weight: 600; 
+    color: var(--text-primary); 
+    margin: 0 0 4px 0; 
+}
+.c-org { 
+    font-size: 14px; 
+    color: var(--text-muted); 
+    margin: 0; 
+}
+
+.c-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: right;
+}
+
+@media(max-width: 800px) {
+    .dev-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .cert-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .c-date { text-align: left; }
 }
