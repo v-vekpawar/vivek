@@ -105,4 +105,45 @@ document.addEventListener('DOMContentLoaded', () => {
             htmlElement.setAttribute('data-theme', 'dark');
         }
     });
+
+    // Scroll Spy & Sidebar Logic
+    const sections = document.querySelectorAll('section');
+    const navBtns = document.querySelectorAll('.nav-ide-btn');
+    const socialSidebar = document.querySelector('.floating-social-sidebar');
+    
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.3
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                
+                // Highlight Nav Icon
+                navBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                    if(btn.getAttribute('href') === `#${id}`) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Toggle Social Sidebar Only on Hero
+                if(socialSidebar) {
+                    if(id === 'hero') {
+                        socialSidebar.classList.remove('hidden');
+                    } else {
+                        socialSidebar.classList.add('hidden');
+                    }
+                }
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(sec => {
+         observer.observe(sec);
+    });
+
 });
